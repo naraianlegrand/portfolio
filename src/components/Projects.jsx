@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLang } from '../i18n'
 import Section from './Section'
 import Reveal from './Reveal'
@@ -209,7 +209,11 @@ function ProjectCard({ p, ui, publications, hidden }) {
 
       <div className="mt-auto pt-5 space-y-4">
         <Chips items={p.tech || p.tools} />
-        <RepoLink repo={p.repo} ui={ui} />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {p.live && <ExternalLink href={p.live}>{ui.live}</ExternalLink>}
+          {p.story && <ExternalLink href={p.story}>{ui.readStory}</ExternalLink>}
+          <RepoLink repo={p.repo} ui={ui} />
+        </div>
       </div>
     </article>
   )
@@ -219,6 +223,18 @@ export default function Projects() {
   const { t } = useLang()
   const [expanded, setExpanded] = useState(false)
   const moreCount = t.projects.filter((p) => p.more).length
+
+  // A link to a collapsed card (e.g. the new-project toast, or a shared #hukum-timer-title URL)
+  // opens the list so the target exists to scroll to. Client-only, so the prerendered HTML is unchanged.
+  useEffect(() => {
+    const openForHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1))
+      if (id && t.projects.some((p) => p.more && `${p.id}-title` === id)) setExpanded(true)
+    }
+    openForHash()
+    addEventListener('hashchange', openForHash)
+    return () => removeEventListener('hashchange', openForHash)
+  }, [t])
   return (
     <Section id="projects" index="02" title={t.projectsTitle} intro={t.projectsIntro}>
       <div className="space-y-8">

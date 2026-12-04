@@ -25,7 +25,7 @@ ACCURACY RULES (from the consolidated handoff, 2026-10-12)
 - **Navigation:** Home · About · Projects · Experience · Skills · Publications · Beyond Code · Contact · Blog (links to https://blog.karthikeyanumesh.com; FR: Blogue)
 - **Homepage spotlight:** only two featured projects: Sloucher first (Released · v0.2.0), then AWS 3-Tier Architecture with Terraform
 - **Project grouping:** clearly distinguish completed work, academic proposals, learning projects and work in progress
-- **Collapsed by default ("Show all" button):** every non-featured project (Resume Tailor, TubeLytics, Academic Advisor, Cloud Tech, PennyWise); experience Exam Invigilator, NetEase, Knowbility Media. Set `more: true` in profile.js to change.
+- **Collapsed by default ("Show all" button):** every non-featured project (Resume Tailor, HUKUM — Tiger's Timer, TubeLytics, Academic Advisor, Cloud Tech, PennyWise); experience Exam Invigilator, NetEase, Knowbility Media. Set `more: true` in profile.js to change.
 - **Travel gallery:** optional, inside Beyond Code; must not dominate the homepage
 
 ---
@@ -151,6 +151,28 @@ I enjoy turning complex problems into practical solutions, combining analytical 
 - **Live URL:** n/a
 - **Repo URL:** https://github.com/naraianlegrand/ai-resume-tailor-saas
 - **Screenshot(s):** portfolio-assets/demo_SAAS_ai.png <!-- same image as the repo's demo.png -->
+
+### HUKUM — Tiger's Timer (side project)
+
+<!-- Added 2026-12-03, second in the collapsed list (after Resume Tailor) at Karthik's request: a fun side project,
+     sold on its tech; it must not displace Sloucher, AWS 3-Tier or Resume Tailor. Facts come from the hukum-timer
+     repo README and https://naraianlegrand.github.io/hukum-timer/about/. Bring-your-own audio: the site hosts no
+     music. Unofficial fan project: never imply affiliation with Sun Pictures, Anirudh Ravichander or Rajinikanth.
+     AI pair-programming note is Karthik's own wording (Gemini Neon first, then Claude Code with Claude Opus 5.5). -->
+
+- **Status:** Live · side project, December 2026
+- **Group:** Side project
+- **Subtitle:** Beat-synced Pomodoro timer (Web Audio)
+- **Tagline:** A Pomodoro timer where the music is the clock: it loops Anirudh's Hukum on the beat while you focus, and the song's finale lands exactly on 00:00, for any session length, even after pauses.
+- **Description:** A fun side project with a real audio-engineering core. I measured the track (102 BPM, a loop of exactly 60 bars) and built a Web Audio engine that plans each session backwards from 00:00: a short silent pre-roll, one whole-bar jump at the beat drop, then loop laps scheduled ahead on the audio clock with 12 ms splices. The audio clock also drives the countdown, so pausing never drifts. Audio fingerprinting lines up anyone's copy of the song, and Remix Mode shuffles Jailer 2 songs so whichever plays last finishes on 00:00. About 28,000 simulated sessions in Node and end-to-end runs in headless Chrome check the timing.
+- **Note:** Built with AI pair programmers: I started in Gemini Neon, then migrated the project to Claude Code (Claude Opus 5.5) and compared how the two models and their tooling handled the same codebase. Unofficial fan project: the site hosts no music, and you bring your own copy of the song.
+- **Measured facts (for reuse):** 102 BPM; loop = 60 bars = 141.17647 s (6,225,882 samples at 44.1 kHz); the hand-picked loop was 136 ms short; 20,434 + 8,193 property-tested session plans; fingerprint alignment recovers test offsets to within 0.01 ms.
+- **Role:** Solo, with AI pair programmers
+- **Tech:** JavaScript, Web Audio API, Tailwind CSS, Python, NumPy, Node.js, Chrome DevTools Protocol, GitHub Pages
+- **Live URL:** https://naraianlegrand.github.io/hukum-timer/
+- **Story URL:** https://naraianlegrand.github.io/hukum-timer/about/
+- **Repo URL:** https://github.com/naraianlegrand/hukum-timer (public)
+- **Screenshot(s):** public/assets/hukum-final-minute.webp · public/assets/hukum-remix-drawer.webp <!-- captured from the live site with real audio loaded; sources in portfolio-assets/hukum-timer/ -->
 
 ### TubeLytics — High-Volume Data Integration Platform
 
@@ -305,7 +327,7 @@ I enjoy turning complex problems into practical solutions, combining analytical 
 - **Backend & APIs:** FastAPI, Pydantic, HTTPX, asyncio, Flask, Play Framework, Akka, WebSockets, REST APIs, PostgreSQL
 - **Cloud & DevOps:** AWS (EC2, S3, RDS, VPC, IAM, ALB, Auto Scaling, CloudWatch, Lambda via Mangum, S3 static hosting), Terraform, Cloudflare Pages, Docker, Git, GitHub Actions (OIDC), CI/CD, Checkov, Linux/Unix <!-- RDS/VPC/IAM/ALB/Auto Scaling/CloudWatch/Terraform/Checkov/OIDC backed by AWS 3-Tier (deployed and tested 2026-11) -->
 - **AI & Data:** ONNX Runtime, AMD Ryzen AI (NPU), INT8 quantization (AMD Quark), YOLOv8n-pose, OpenCV, NumPy, Gemini API, machine learning (regression models), data analysis <!-- NPU/ONNX/OpenCV etc. backed by Sloucher -->
-- **Frontend & desktop:** React, HTML5, CSS3, Tkinter, pystray, PyInstaller, Inno Setup
+- **Frontend & desktop:** React, HTML5, CSS3, Web Audio API (HUKUM), Tkinter, pystray, PyInstaller, Inno Setup
 - **Quality:** Manual and automated testing, pytest, code reviews, Sonar, Javadoc
 - **Practices:** Object-oriented design, Agile, software project management, requirements analysis, risk management
 - **Currently learning:** AWS Solutions Architect – Associate <!-- Terraform moved to Cloud & DevOps once AWS 3-Tier Phase 0 was done -->
@@ -377,7 +399,8 @@ I enjoy turning complex problems into practical solutions, combining analytical 
 | IBM Certified Data Science – Data Science Tools (DS0105EN) | IBM | Nov 2022 | ID 9ef2d4e376064782a44bb08211df5fd4 | portfolio-assets/ibm 1 cert.pdf |
 | IBM Data Science Methodology (DS0103EN) | IBM | Nov 2022 | ID 4721648463274034a49fe8c5393d9f3f | portfolio-assets/ibm 2 cert.pdf |
 
-- **New-cert toast (Databricks):** shown once per visitor a moment after page load, closes itself after 9 s, stops showing after Jan 31, 2027. EN: "New certification · Databricks Fundamentals · See certifications" / FR: "Nouvelle certification · Databricks Fundamentals · Voir les certifications". Animation: portfolio-assets/Celebration.gif.
+- **New-cert toast (Databricks):** shown once per visitor a moment after page load, closes itself after 9 s. EN: "New certification · Databricks Fundamentals · See certifications" / FR: "Nouvelle certification · Databricks Fundamentals · Voir les certifications". Animation: portfolio-assets/Celebration.gif. Replaced on 2026-12-03 by the new-project toast below (one toast at a time).
+- **New-project toast (HUKUM):** same behaviour; stops showing after Feb 28, 2027. EN: "New project · HUKUM — Tiger's Timer · See the project" / FR: "Nouveau projet · HUKUM — Tiger's Timer · Voir le projet". The link opens the collapsed project list and scrolls to the card. Animation: portfolio-assets/new-activity.gif (tile background #d7cec2); reduced-motion still: the HUKUM share card.
 - **AWS re/Start coverage:** EC2, S3, RDS, IAM, VPC, Lambda, CloudWatch, Linux, Jenkins and AWS fundamentals
 
 ---

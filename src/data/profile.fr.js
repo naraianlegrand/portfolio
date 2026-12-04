@@ -158,6 +158,21 @@ export const frOverrides = {
       ],
     },
     {
+      subtitle: 'Minuteur Pomodoro synchronisé sur le rythme (Web Audio)',
+      status: 'En ligne · projet personnel, décembre 2026',
+      group: 'Projet personnel',
+      tagline:
+        "Un minuteur Pomodoro où la musique est l'horloge : il fait tourner Hukum d'Anirudh en boucle, en rythme, pendant que vous vous concentrez, et la finale de la chanson tombe exactement à 00:00, quelle que soit la durée de la séance, même après des pauses.",
+      description:
+        "Un projet personnel pour le plaisir, avec un vrai défi d'ingénierie audio. J'ai mesuré la chanson (102 BPM, une boucle d'exactement 60 mesures) et conçu un moteur Web Audio qui planifie chaque séance à rebours depuis 00:00 : un court silence au départ, un seul saut de mesures entières au moment où le rythme démarre, puis des tours de boucle programmés à l'avance sur l'horloge audio avec des raccords de 12 ms. C'est aussi l'horloge audio qui fait avancer le compte à rebours, donc les pauses ne créent aucun décalage. Une empreinte audio aligne la copie de la chanson de chaque personne, et le mode Remix mélange des chansons de Jailer 2 pour que la dernière jouée se termine à 00:00. Environ 28 000 séances simulées dans Node et des tests de bout en bout dans Chrome sans interface vérifient la synchronisation.",
+      note: "Conçu avec des assistants de programmation IA : j'ai commencé avec Gemini Neon, puis j'ai migré le projet vers Claude Code (Claude Opus 5.5) en comparant la façon dont les deux modèles et leurs outils géraient le même code. Projet de fan non officiel : le site n'héberge aucune musique; chacun utilise sa propre copie de la chanson.",
+      role: 'En solo, avec des assistants de programmation IA',
+      images: [
+        { alt: "Le minuteur HUKUM en mode Remix pendant la dernière minute : 00:29 à l'horloge, une lueur braise et la ligne d'état « Remix • now: One Name »" },
+        { alt: 'Le tiroir audio de HUKUM avec le mode Remix activé : Hukum ouvre chaque séance, et trois chansons sont listées avec leur plage de fin et un bouton Test' },
+      ],
+    },
+    {
       subtitle: "Plateforme d'intégration de données à haut volume",
       status: 'Terminé · SOEN 6441, automne 2024',
       group: 'Projet universitaire en équipe',
@@ -326,7 +341,7 @@ export const frOverrides = {
   courseworkTitle: 'Cours suivis à Concordia',
   coursework: [{ term: 'Été 2024' }, { term: 'Automne 2024' }, { term: 'Hiver 2025' }, { term: 'Automne 2025' }, { term: 'Hiver 2026' }],
 
-  announcement: { label: 'Nouvelle certification', cta: 'Voir les certifications', close: 'Fermer' },
+  announcement: { label: 'Nouveau projet', cta: 'Voir le projet', close: 'Fermer' },
 
   certificationsTitle: 'Certifications',
   certifications: [
