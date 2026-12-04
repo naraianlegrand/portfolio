@@ -210,6 +210,31 @@ const en = {
         },
       ],
     },
+    // Side project (Dec 2026). Facts from the hukum-timer repo README and its /about page. Bring-your-own audio:
+    // the site hosts no music; unofficial fan project, never imply affiliation. AI pair-programming wording as Karthik supplied it.
+    {
+      id: 'hukum-timer',
+      more: true,
+      name: "HUKUM — Tiger's Timer",
+      subtitle: 'Beat-synced Pomodoro timer (Web Audio)',
+      status: 'Live · side project, December 2026',
+      group: 'Side project',
+      tagline:
+        "A Pomodoro timer where the music is the clock: it loops Anirudh's Hukum on the beat while you focus, and the song's finale lands exactly on 00:00, for any session length, even after pauses.",
+      description:
+        "A fun side project with a real audio-engineering core. I measured the track (102 BPM, a loop of exactly 60 bars) and built a Web Audio engine that plans each session backwards from 00:00: a short silent pre-roll, one whole-bar jump at the beat drop, then loop laps scheduled ahead on the audio clock with 12 ms splices. The audio clock also drives the countdown, so pausing never drifts. Audio fingerprinting lines up anyone's copy of the song, and Remix Mode shuffles Jailer 2 songs so whichever plays last finishes on 00:00. About 28,000 simulated sessions in Node and end-to-end runs in headless Chrome check the timing.",
+      note: 'Built with AI pair programmers: I started in Gemini Neon, then migrated the project to Claude Code (Claude Opus 5.5) and compared how the two models and their tooling handled the same codebase. Unofficial fan project: the site hosts no music, and you bring your own copy of the song.',
+      role: 'Solo, with AI pair programmers',
+      tech: ['JavaScript', 'Web Audio API', 'Tailwind CSS', 'Python', 'NumPy', 'Node.js', 'Chrome DevTools Protocol', 'GitHub Pages'],
+      repo: { url: 'https://github.com/naraianlegrand/hukum-timer', private: false },
+      live: 'https://naraianlegrand.github.io/hukum-timer/',
+      story: 'https://naraianlegrand.github.io/hukum-timer/about/',
+      // Captured from the live site with real audio loaded (sources in portfolio-assets/hukum-timer/).
+      images: [
+        { src: A + 'hukum-final-minute.webp', alt: 'HUKUM timer in Remix mode during the final minute: 00:29 on the clock, an ember glow, and the status line "Remix • now: One Name"', width: 1400, height: 875 },
+        { src: A + 'hukum-remix-drawer.webp', alt: 'The HUKUM audio drawer with Remix Mode on: Hukum opens every session, and three songs are listed with their ending ranges and Test buttons', width: 1400, height: 875 },
+      ],
+    },
     {
       id: 'tubelytics',
       more: true,
@@ -379,7 +404,7 @@ const en = {
     { group: 'Backend & APIs', items: ['FastAPI', 'Pydantic', 'HTTPX', 'asyncio', 'Flask', 'Play Framework', 'Akka', 'WebSockets', 'REST APIs', 'PostgreSQL'] },
     { group: 'Cloud & DevOps', items: ['AWS (EC2, S3, RDS, VPC, IAM, ALB, Auto Scaling, CloudWatch, Lambda)', 'Terraform', 'S3 static hosting', 'Cloudflare Pages', 'Docker', 'Git', 'GitHub Actions (OIDC)', 'CI/CD', 'Checkov', 'Linux/Unix'] },
     { group: 'AI & Data', items: ['ONNX Runtime', 'AMD Ryzen AI (NPU)', 'INT8 quantization (AMD Quark)', 'YOLOv8n-pose', 'OpenCV', 'NumPy', 'Gemini API', 'Regression models', 'Data analysis'] },
-    { group: 'Frontend & desktop', items: ['React', 'HTML5', 'CSS3', 'Tkinter', 'pystray', 'PyInstaller', 'Inno Setup'] },
+    { group: 'Frontend & desktop', items: ['React', 'HTML5', 'CSS3', 'Web Audio API', 'Tkinter', 'pystray', 'PyInstaller', 'Inno Setup'] },
     { group: 'Quality', items: ['Manual & automated testing', 'pytest', 'Code reviews', 'Sonar', 'Javadoc'] },
     { group: 'Practices', items: ['Object-oriented design', 'Agile', 'Project management', 'Requirements analysis', 'Risk management'] },
     { group: 'Currently learning', items: ['AWS Solutions Architect – Associate'] },
@@ -425,17 +450,21 @@ const en = {
   ],
 
   // Toast shown once per visitor after page load; set to null to remove. Stops showing after `until`.
+  // One at a time: the Databricks new-cert toast (Nov 21, 2026) was replaced by this new-project toast on 2026-12-03.
+  // For a new certification, reuse the same shape: image celebration.webp, tileBg '#5b86f6', href '#certifications'.
   announcement: {
-    id: 'databricks-fundamentals-2026-11',
-    until: '2027-01-31',
-    label: 'New certification',
-    text: 'Databricks Fundamentals',
-    cta: 'See certifications',
-    href: '#certifications',
+    id: 'hukum-timer-2026-12',
+    until: '2027-02-28',
+    label: 'New project',
+    text: "HUKUM — Tiger's Timer",
+    cta: 'See the project',
+    // A collapsed project: Projects.jsx opens the list when the hash points at a hidden card.
+    href: '#hukum-timer-title',
     close: 'Dismiss',
-    image: A + 'celebration.webp',
-    // Reduced motion: the still badge instead of the looping animation.
-    staticImage: A + 'databricks-fundamentals-badge.webp',
+    image: A + 'new-activity.webp',
+    tileBg: '#d7cec2', // the GIF's own background colour
+    // Reduced motion: a still tile instead of the looping animation.
+    staticImage: A + 'hukum-timer-tile.webp',
   },
 
   certificationsTitle: 'Certifications',

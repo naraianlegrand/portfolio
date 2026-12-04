@@ -82,3 +82,24 @@ for i in range(gif.n_frames):
 out = assets / 'celebration.webp'
 frames[0].save(out, 'WEBP', save_all=True, append_images=frames[1:], duration=durations, loop=0, quality=70, method=6)
 print(out.name, frames[0].size, len(frames), 'frames', out.stat().st_size // 1024, 'KB')
+
+# HUKUM — Tiger's Timer (side project, Dec 2026): screenshots of the live site (1440x900 captures), 1400w.
+# Sources in portfolio-assets/hukum-timer/ (captured with real audio loaded, nothing personal on screen).
+for name, out in [('final-minute.png', 'hukum-final-minute.webp'), ('remix-drawer.png', 'hukum-remix-drawer.webp')]:
+    shot = clean(Image.open(src / 'hukum-timer' / name))
+    save(shot.resize((1400, round(shot.height * 1400 / shot.width)), Image.LANCZOS), assets / out)
+
+# New-project toast: animated WebP from new-activity.gif, same treatment as celebration.webp.
+gif = Image.open(src / 'new-activity.gif')
+frames, durations = [], []
+for i in range(gif.n_frames):
+    gif.seek(i)
+    f = clean(gif)
+    frames.append(f.resize((320, round(f.height * 320 / f.width)), Image.LANCZOS))
+    durations.append(gif.info.get('duration', 60))
+out = assets / 'new-activity.webp'
+frames[0].save(out, 'WEBP', save_all=True, append_images=frames[1:], duration=durations, loop=0, quality=70, method=6)
+print(out.name, frames[0].size, len(frames), 'frames', out.stat().st_size // 1024, 'KB')
+
+# Reduced-motion still for the toast: the HUKUM share card as a 128px tile (shown at 64px).
+save(clean(Image.open(src / 'hukum-timer' / 'share-1080x1080.png')).resize((128, 128), Image.LANCZOS), assets / 'hukum-timer-tile.webp', q=90)

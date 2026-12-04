@@ -43,6 +43,7 @@ Personal portfolio site. `CONTENT.md` is the source of truth for all copy; `src/
 12. The About section's three paragraphs are approved. Do not edit them unless Karthik asks.
 13. Phone number never appears on the site. Do not link a resume PDF that contains it.
 14. Skills: only those backed by the resume or projects, no proficiency levels.
+15. HUKUM — Tiger's Timer is a side project (group "Side project"), second in the collapsed list after Resume Tailor; never feature it above Sloucher, AWS 3-Tier or Resume Tailor. Facts come from the hukum-timer repo and its /about page. It hosts no audio (bring your own) and is an unofficial fan project: never imply affiliation with Sun Pictures, Anirudh Ravichander or Rajinikanth. The AI pair-programming note (Gemini Neon, then Claude Code with Claude Opus 5.5) is Karthik's own wording.
 
 ## Content & UI rules
 

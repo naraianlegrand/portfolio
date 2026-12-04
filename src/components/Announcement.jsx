@@ -106,7 +106,8 @@ export default function Announcement() {
       className="toast fixed inset-x-4 bottom-4 z-50 overflow-hidden rounded-2xl border border-line bg-ink-2 shadow-2xl shadow-black/50 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[21rem]"
     >
       <div className="flex items-center gap-3 p-3 pr-2">
-        <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#5b86f6]">
+        {/* Tile colour matches the animation's own background (blue for the cert GIF by default). */}
+        <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl" style={{ background: a.tileBg || '#5b86f6' }}>
           {reduced ? (
             <img src={a.staticImage} alt="" width="64" height="64" className="h-16 w-16" />
           ) : (
